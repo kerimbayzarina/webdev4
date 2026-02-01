@@ -1,77 +1,105 @@
-Assignment 4 – Secure REST API with MVC & RBAC
- Project Description
-This project is a Node.js + Express REST API built with MongoDB using Mongoose.
-The application follows the MVC (Model–View–Controller) architecture and implements authentication and role-based access control (RBAC) using JWT and bcrypt.
-The API allows users to view data publicly, while only admins can create, update, or delete resources.
- Project Architecture (MVC)
+# Assignment 4 – Secure CRUD API with MVC Architecture and RBAC
+
+## Project Overview
+This project is a secure RESTful API built with **Node.js**, **Express**, and **MongoDB (Mongoose)**.  
+The application follows the **MVC (Model–View–Controller)** architecture and implements **Role-Based Access Control (RBAC)** using **JWT authentication** and **password hashing**.
+
+The API allows managing two related objects: **Products** and **Categories**, and includes a secure **User authentication system**.
+
+---
+
+##  Project Architecture (MVC)
+
 assignment4/
 │── controllers/
-│   ├── productController.js
-│   ├── categoryController.js
-│   └── authController.js
+│   ├── productController.js  
+│   ├── categoryController.js  
+│   └── authController.js  
 │
 │── models/
-│   ├── Product.js
-│   ├── Category.js
-│   └── User.js
+│   ├── Product.js  
+│   ├── Category.js  
+│   └── User.js  
 │
 │── routes/
-│   ├── productRoutes.js
-│   ├── categoryRoutes.js
-│   └── authRoutes.js
+│   ├── productRoutes.js  
+│   ├── categoryRoutes.js  
+│   └── authRoutes.js  
 │
 │── middleware/
-│   └── auth.js
+│   ├── authMiddleware.js  
+│   └── roleMiddleware.js  
 │
-│── server.js
-│── .env
-│── package.json
-  Objects & Schemas
-🔹 Product (Primary Object)
-name (String, required)
-price (Number, required)
-description (String, required)
-createdAt, updatedAt (timestamps)
-🔹 Category (Secondary Object)
-name (String, required)
-createdAt, updatedAt (timestamps)
-🔹 User
-email (String, unique)
-password (hashed with bcrypt)
-role (user or admin)
-  Authentication & RBAC
-Passwords are hashed using bcrypt
-Authentication is handled with JWT
-Public access:
-GET /products
-GET /categories
-Protected access:
-Only admins can access POST, PUT, DELETE
-JWT is sent via HTTP header:
-Authorization: Bearer <token>
- API Endpoints
-Auth
-POST /auth/register
-POST /auth/login
-Products
-GET /products (public)
-POST /products (admin only)
-PUT /products/:id (admin only)
-DELETE /products/:id (admin only)
-Categories
-GET /categories (public)
-POST /categories (admin only)
-PUT /categories/:id (admin only)
-DELETE /categories/:id (admin only)
-⚙️ Setup Instructions
-Install dependencies:
+│── server.js  
+│── package.json  
+│── .env  
+
+---
+
+##  Objects & Relationships
+
+### Primary Object: Product
+Fields:
+- `name` (String, required)
+- `price` (Number, required)
+- `category` (ObjectId → Category)
+- `createdAt`, `updatedAt`
+
+### Secondary Object: Category
+Fields:
+- `name` (String, required)
+- `createdAt`, `updatedAt`
+
+### User Object
+Fields:
+- `email` (String, required, unique)
+- `password` (String, hashed)
+- `role` (`user` or `admin`)
+
+---
+
+##  Authentication & RBAC
+
+- Passwords are hashed using **bcrypt**
+- Authentication uses **JWT (JSON Web Tokens)**
+- Public access:
+  - All `GET` routes
+- Protected access:
+  - `POST`, `PUT`, `DELETE` require authentication
+- Admin access:
+  - Only users with role `"admin"` can create, update, or delete data
+
+---
+
+## 🚀 API Endpoints
+
+### Authentication
+| Method | Endpoint | Description |
+|------|---------|-------------|
+| POST | /auth/register | Register new user |
+| POST | /auth/login | Login and receive JWT |
+
+### Products
+| Method | Endpoint | Access |
+|------|---------|--------|
+| GET | /products | Public |
+| GET | /products/:id | Public |
+| POST | /products | Admin only |
+| PUT | /products/:id | Admin only |
+| DELETE | /products/:id | Admin only |
+
+### Categories
+| Method | Endpoint | Access |
+|------|---------|--------|
+| GET | /categories | Public |
+| POST | /categories | Admin only |
+| PUT | /categories/:id | Admin only |
+| DELETE | /categories/:id | Admin only |
+
+---
+
+##  Setup Instructions
+
+### 1️ Install Dependencies
+```bash
 npm install
-Create .env file:
-MONGO_URI=your_mongodb_connection_string
-JWT_SECRET=your_secret_key
-Run server:
-node server.js
- Testing
-All endpoints were tested using Postman, including role-based access restrictions for admin vs user.
-  Conclusion
-This project demonstrates secure backend development using modern industry practices such as MVC architecture, JWT authentication, password hashing, and RBAC.
